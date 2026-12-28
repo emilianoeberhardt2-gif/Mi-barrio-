@@ -1,0 +1,6 @@
+{
+  "name": "Mi Barrio",
+  "description": "Aplicación comunitaria para Córdoba y Argentina con alertas de servicios, reportes vecinales, mapa interactivo, clima en tiempo real, eventos, mascotas y moderación inteligente con BarrIA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Mi Barrio</string>
+    <string name="auth_title">Mi Barrio</string>
+    <string name="auth_subtitle">Información útil, alertas en tiempo real y comunidad verificada para Córdoba y toda Argentina.</string>
+    <string name="auth_google_button">Continuar con Google</string>
+    <string name="auth_privacy_note">Tu correo no se muestra públicamente. Solo lo usamos para proteger tu cuenta y permitirte reportar o contactar vecinos de forma privada.</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_barria">BarrIA</string>
+    <string name="nav_community">Comunidad</string>
+    <string name="nav_profile">Perfil</string>
+</resources>

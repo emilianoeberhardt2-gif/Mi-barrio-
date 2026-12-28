@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado y preferencias de notificación del usuario de Mi Barrio",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID de Firebase Auth del propietario" },
+        "displayName": { "type": "string", "description": "Nombre para mostrar" },
+        "cityId": { "type": "string", "description": "ID de localidad argentina (ej. cordoba_capital)" },
+        "cityName": { "type": "string", "description": "Nombre visible de la localidad" },
+        "neighborhood": { "type": "string", "description": "Barrio seleccionado por el usuario" },
+        "radiusKm": { "type": "integer", "description": "Radio geográfico de alertas en kilómetros (1..30)" },
+        "alertElectricity": { "type": "boolean" },
+        "alertWater": { "type": "boolean" },
+        "alertGas": { "type": "boolean" },
+        "alertInternet": { "type": "boolean" },
+        "alertPhone": { "type": "boolean" },
+        "alertRestored": { "type": "boolean" },
+        "darkMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "cityId", "cityName", "neighborhood", "radiusKm", "createdAt", "updatedAt"]
+    },
+    "ServiceAlert": {
+      "title": "ServiceAlert",
+      "description": "Alerta pública de servicios públicos o restablecimiento verificada por fuente o comunidad",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "serviceType": { "type": "string", "enum": ["ELECTRICITY", "WATER", "GAS", "INTERNET", "PHONE", "ROADWORK", "FLOOD", "RESTORED"] },
+        "title": { "type": "string" },
+        "zone": { "type": "string" },
+        "description": { "type": "string" },
+        "estimatedDuration": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["OFFICIAL", "NEIGHBOR_REPORT", "UNVERIFIED", "RESOLVED"] },
+        "sourceName": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "resolved": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "PENDING_REVIEW", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cityId", "serviceType", "title", "zone", "description", "sourceType", "sourceName", "lat", "lng", "resolved", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "NeighborReport": {
+      "title": "NeighborReport",
+      "description": "Reporte vecinal moderado por BarrIA con confirmación comunitaria",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "cityId": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "category": { "type": "string", "enum": ["LIGHTING", "WATER_LEAK", "POWER_OUTAGE", "FLOODED_STREET", "GARBAGE", "FALLEN_TREE", "TRAFFIC_LIGHT", "DAMAGED_ROAD", "OTHER"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "approxLocation": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "photoBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["REPORTED", "VERIFIED", "IN_PROGRESS", "RESOLVED"] },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "PENDING_REVIEW", "REJECTED"] },
+        "moderationCategory": { "type": "string" },
+        "moderationReason": { "type": "string" },
+        "moderationRisk": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "moderationAction": { "type": "string" },
+        "confirmationsCount": { "type": "integer" },
+        "disputesCount": { "type": "integer" },
+        "confirmedBy": { "type": "array" },
+        "disputedBy": { "type": "array" },
+        "duplicateGroupKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "cityId", "neighborhood", "category", "title", "description", "approxLocation", "lat", "lng", "status", "moderationStatus", "confirmationsCount", "disputesCount", "confirmedBy", "disputedBy", "createdAt", "updatedAt"]
+    },
+    "CommunityEvent": {
+      "title": "CommunityEvent",
+      "description": "Evento local o actividad comunitaria moderada antes de su publicación",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "cityId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["FAIR", "SPORTS", "FESTIVAL", "CULTURAL", "FREE", "HEALTH", "WORKSHOP", "COMMUNITY"] },
+        "dateLabel": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "locationName": { "type": "string" },
+        "organizer": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["OFFICIAL", "COMMUNITY", "PENDING"] },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "PENDING_REVIEW", "REJECTED"] },
+        "moderationReason": { "type": "string" },
+        "moderationRisk": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "cityId", "title", "description", "category", "dateLabel", "timeLabel", "locationName", "organizer", "sourceName", "verificationStatus", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "LostItem": {
+      "title": "LostItem",
+      "description": "Publicación de objeto perdido o encontrado con privacidad de datos personales",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "cityId": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "postKind": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "category": { "type": "string", "enum": ["KEYS", "BACKPACK", "CLOTHING", "DOCUMENT", "OTHER"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "approxLocation": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "RESOLVED"] },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "PENDING_REVIEW", "REJECTED"] },
+        "moderationReason": { "type": "string" },
+        "moderationRisk": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "cityId", "neighborhood", "postKind", "category", "title", "description", "approxLocation", "status", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "LostPet": {
+      "title": "LostPet",
+      "description": "Publicación de mascota perdida o encontrada con contacto privado",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "cityId": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "postKind": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "petType": { "type": "string", "enum": ["DOG", "CAT", "BIRD", "OTHER"] },
+        "petName": { "type": "string" },
+        "description": { "type": "string" },
+        "approxLocation": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "RESOLVED"] },
+        "moderationStatus": { "type": "string", "enum": ["APPROVED", "PENDING_REVIEW", "REJECTED"] },
+        "moderationReason": { "type": "string" },
+        "moderationRisk": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "cityId", "neighborhood", "postKind", "petType", "petName", "description", "approxLocation", "status", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "ContactRequest": {
+      "title": "ContactRequest",
+      "description": "Mensaje privado entre vecinos para objetos o mascotas sin exponer datos personales",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["LOST_ITEM", "LOST_PET", "REPORT"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "recipientId", "targetType", "targetId", "targetTitle", "message", "createdAt"]
+    },
+    "ContentFlag": {
+      "title": "ContentFlag",
+      "description": "Denuncia vecinal de contenido para revisión administrativa",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetCollection", "targetId", "reason", "status", "createdAt"]
+    },
+    "SocialSubmission": {
+      "title": "SocialSubmission",
+      "description": "Publicación oficial agregada manualmente por administradores para revisión con BarrIA",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "platform": { "type": "string", "enum": ["INSTAGRAM", "FACEBOOK", "OFFICIAL_WEB", "OTHER"] },
+        "accountName": { "type": "string" },
+        "postUrl": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "aiCategory": { "type": "string" },
+        "aiSummary": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cityId", "platform", "accountName", "postUrl", "excerpt", "status", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Registro inmutable de acciones administrativas",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetCollection", "targetId", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Perfil y preferencias privadas por usuario" },
+    "/alerts/{alertId}": { "schema": { "$ref": "#/entities/ServiceAlert" }, "description": "Alertas de servicios públicos" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/NeighborReport" }, "description": "Reportes vecinales" },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/CommunityEvent" }, "description": "Eventos y actividades" },
+    "/lost_items/{itemId}": { "schema": { "$ref": "#/entities/LostItem" }, "description": "Objetos perdidos y encontrados" },
+    "/lost_pets/{petId}": { "schema": { "$ref": "#/entities/LostPet" }, "description": "Mascotas perdidas y encontradas" },
+    "/contact_requests/{requestId}": { "schema": { "$ref": "#/entities/ContactRequest" }, "description": "Contacto privado entre vecinos" },
+    "/content_flags/{flagId}": { "schema": { "$ref": "#/entities/ContentFlag" }, "description": "Denuncias de contenido" },
+    "/social_submissions/{submissionId}": { "schema": { "$ref": "#/entities/SocialSubmission" }, "description": "Enlaces oficiales de redes para revisión" },
+    "/admin_logs/{logId}": { "schema": { "$ref": "#/entities/AdminLog" }, "description": "Auditoría administrativa" }
+  }
+}
